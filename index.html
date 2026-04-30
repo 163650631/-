@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS·ARCHIVE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c0f;
+            color: #c8d6e5;
+            font-family: 'Courier New', 'Source Code Pro', 'PingFang SC', 'Microsoft YaHei', monospace;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #0d1117;
+            border-right: 1px solid #1e2a3a;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            color: #4ecdc4;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #8899aa;
+        }
+
+        .nav-list {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #5a6a7a;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .nav-item:hover {
+            color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.05);
+        }
+
+        .nav-item.active {
+            color: #4ecdc4;
+            border-left: 2px solid #4ecdc4;
+            background: rgba(78, 205, 196, 0.08);
+        }
+
+        .status-bar {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-top: 1px solid #1e2a3a;
+            font-size: 12px;
+            color: #3a4a5a;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .content {
+            flex-grow: 1;
+            padding: 60px 80px;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #0a0c0f 0%, #0f1419 100%);
+        }
+
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 28px;
+            color: #4ecdc4;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #1e2a3a;
+        }
+
+        .text-block {
+            max-width: 800px;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .text-block p {
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 1px solid #1e2a3a;
+        }
+
+        .timeline-year {
+            color: #4ecdc4;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-right: 8px;
+        }
+
+        .highlight-text {
+            color: #f0c060;
+            font-style: italic;
+            border-color: #f0c060 !important;
+            padding: 12px 16px !important;
+            background: rgba(240, 192, 96, 0.05);
+        }
+
+        .term {
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #1e2a3a;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+                padding: 20px 10px;
+            }
+            .logo-text, .status-text {
+                display: none;
+            }
+            .content {
+                padding: 30px 20px;
+            }
+            .nav-item {
+                text-align: center;
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">◇</span>
+                <span class="logo-text">NEXUS·ARCHIVE</span>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item active" data-target="overview">▸ 总览</li>
+                <li class="nav-item" data-target="race">▸ 种族</li>
+                <li class="nav-item" data-target="faction">▸ 势力</li>
+                <li class="nav-item" data-target="history">▸ 历史</li>
+                <li class="nav-item" data-target="character">▸ 人物</li>
+                <li class="nav-item" data-target="term">▸ 术语</li>
+            </ul>
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span class="status-text">权限：只读</span>
+            </div>
+        </nav>
+
+        <main class="content" id="main-content">
+            <!-- 内容由JavaScript动态加载 -->
+        </main>
+    </div>
+
+    <script>
+        // ============================================================
+        // 👇 【核心区域】所有文字内容都在这里，需要修改时只需改这里
+        // ============================================================
+        const PAGES = {
+            overview: {
+                title: "// 世界观总览",
+                html: `
+                    <p>【代号】"寂渊"</p>
+                    <p>公元2147年，人类在月球背面发现了一种被称为"渊质"的神秘晶体。这种物质能扭曲物理法则，催生了全新的能源革命——也让旧世界的秩序在十年内彻底崩塌。</p>
+                    <p>如今，三大阵营围绕"渊质"的控制权展开无尽博弈：掌握尖端技术的"天平院"、信奉晶体神性的"低语教会"、以及游走在废墟间的独立城邦"锈带联盟"。</p>
+                    <p>而更深处，渊质本身似乎在发出某种信号……</p>
+                `
+            },
+            race: {
+                title: "// 种族设定",
+                html: `
+                    <p>【原生人类】未受渊质辐射的纯种人类，占总人口约40%。分布于各大避难所与城邦，保留着旧文明的火种。</p>
+                    <p>【渊化者】长期接触渊质后产生变异的人类。虹膜呈幽蓝色，能在低浓度渊质环境中感知能量流动。被天平院征召为"共鸣技师"。</p>
+                    <p>【构装体】拥有自主意识的机械生命，在"大崩解"中觉醒。不被任何阵营完全接纳，形成独立的流浪网络"铁轨之声"。</p>
+                `
+            },
+            faction: {
+                title: "// 势力组织",
+                html: `
+                    <p>【天平院】科研寡头联合体，掌控90%的渊质开采权。标语："以秩序丈量深渊。" 拥有军事化执法部队"裁决者"。</p>
+                    <p>【低语教会】崇拜渊质的宗教组织。信徒相信晶体中囚禁着远古意识，通过仪式"聆听"可获启示。与天平院处于意识形态战争状态。</p>
+                    <p>【锈带联盟】废弃工业带的自由城邦联合，不生产也不控制渊质，依靠回收技术和雇佣兵立足。座右铭："我们只为自己而活。"</p>
+                `
+            },
+            history: {
+                title: "// 历史时间线",
+                html: `
+                    <p><span class="timeline-year">2147</span> · 月球渊质发现，全球狂欢。</p>
+                    <p><span class="timeline-year">2152</span> · 首次渊质泄漏事故，一座城市蒸发。恐慌蔓延。</p>
+                    <p><span class="timeline-year">2158</span> · "大崩解"事件：渊质失控，全球通信网瘫痪，国家体系瓦解。</p>
+                    <p><span class="timeline-year">2163</span> · 天平院成立，开始系统性回收渊质技术。</p>
+                    <p><span class="timeline-year">2170</span> · 低语教会首次公开亮相，声称接收到"渊底之音"。</p>
+                    <p><span class="timeline-year">2175</span> · 锈带联盟成型，第三次渊质战争爆发。</p>
+                    <p class="highlight-text">【当前时间：2179年】三方对峙，渊质深处信号频率正在加快……</p>
+                `
+            },
+            character: {
+                title: "// 关键人物",
+                html: `
+                    <p>【洛·纪】天平院第一席执行官。渊化者，左臂完全晶化。冷静到近乎冷酷，坚信只有绝对理性能拯救人类。</p>
+                    <p>【"母亲"萨拉】低语教会最高祭司。非渊化者，却声称能清晰听到渊质的"话语"。身边总能见到蝴蝶。</p>
+                    <p>【齿轮瓦尔特】锈带联盟非正式发言人，构装体。一台改装过无数次的老式工程机甲，幽默、重情义，讨厌有人在它的辖区开战。</p>
+                `
+            },
+            term: {
+                title: "// 术语词典",
+                html: `
+                    <p><span class="term">渊质</span> 一种能扭曲局部物理常数的晶体矿物。能源密度是核聚变的17倍。</p>
+                    <p><span class="term">共鸣</span> 渊化者感知渊质能量波动的能力。高阶共鸣者能操控晶体生长。</p>
+                    <p><span class="term">低语</span> 教会所称的"渊质传讯"。科学界认为是晶体共振产生的听觉幻觉，但无法证伪。</p>
+                    <p><span class="term">大崩解</span> 2158年渊质全球性失控事件，直接导致旧文明终结。</p>
+                `
+            }
+        };
+
+        // ============================================================
+        // 👆 【修改区域结束】下面的东西不用管
+        // ============================================================
+
+        // 渲染页面
+        const mainContent = document.getElementById('main-content');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        function renderPage(pageId) {
+            const page = PAGES[pageId];
+            if (!page) return;
+
+            mainContent.innerHTML = `
+                <div class="content-panel active">
+                    <h1 class="page-title">${page.title}</h1>
+                    <div class="text-block">
+                        ${page.html}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 导航切换
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                const targetId = item.getAttribute('data-target');
+                renderPage(targetId);
+            });
+        });
+
+        // 初始渲染
+        renderPage('overview');
+    </script>
+</body>
+</html>
